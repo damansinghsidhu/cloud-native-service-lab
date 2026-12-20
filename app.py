@@ -9,13 +9,18 @@ def response(path):
     return 404,{"error":"not found"}
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        self.respond(include_body=True)
+    def do_HEAD(self):
+        self.respond(include_body=False)
+    def respond(self,include_body):
         code,payload=response(self.path)
         body=json.dumps(payload).encode()
         self.send_response(code)
         self.send_header("Content-Type","application/json")
         self.send_header("Content-Length",str(len(body)))
         self.end_headers()
-        self.wfile.write(body)
+        if include_body:
+            self.wfile.write(body)
 if __name__=="__main__":
     host=os.environ.get("HOST","127.0.0.1")
     port=int(os.environ.get("PORT","8080"))
