@@ -1,7 +1,9 @@
 """Tiny dependency-free HTTP health API for local container and orchestration learning."""
 import json,os
+from urllib.parse import urlsplit
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 def response(path):
+    path=urlsplit(path).path
     if path in ("/healthz","/readyz"): return 200,{"status":"ok"}
     if path=="/": return 200,{"service":"cloud-native-service-lab","version":"1.0.0"}
     return 404,{"error":"not found"}
