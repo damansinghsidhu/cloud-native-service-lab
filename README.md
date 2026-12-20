@@ -27,3 +27,5 @@ kubectl delete namespace portfolio-lab
 On OpenShift, use an approved registry/image reference and namespace; the manifest avoids privileged mode and fixed Kubernetes UID. Validate the deployment against your cluster's security constraints.
 ## Security notes
 ClusterIP only; no public ingress or credentials. Health probes are intentionally minimal and do not validate downstream dependencies. Python's built-in HTTP server is for this lab only. Container and cluster runtime checks require Docker/Kubernetes and are not claimed by unit tests.
+
+See [rollout exercise](docs/rollout.md) for image updates and readiness checks.
